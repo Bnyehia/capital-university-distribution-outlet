@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>منظومة استعلام وتسليم الكروت | A.Yehia</title>
+<style>
+:root{--navy:#07192f;--gold:#e5b95a;--ink:#e8f0f7}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{min-height:100dvh;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-family:Tahoma,Arial,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 16% 18%,#28456c 0,transparent 40%),radial-gradient(ellipse at 80% 80%,#193954 0,transparent 45%),#061426}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.4;background:repeating-linear-gradient(120deg,transparent 0px,transparent 64px,#ffffff09 65px,#ffffff09 66px)}
+header{width:100%;padding:25px 18px;text-align:center;z-index:1}
+header .stamp{display:inline-block;border:1px solid #e5b95a66;padding:10px 20px;border-radius:50px;color:var(--gold);letter-spacing:.5px;font-size:13px}
+main{position:relative;z-index:1;margin:auto 0;width:min(94%,560px);padding:clamp(20px,5vw,34px);background:#081d34ec;border:1px solid #b58e43;border-radius:22px;box-shadow:0 22px 65px #0007}
+h1{margin:0 0 8px;text-align:center;color:var(--gold);font-size:clamp(22px,5vw,29px)}.lead{color:#cad4df;text-align:center;margin:5px 0 27px;line-height:1.8;font-size:13px}
+label{display:block;margin:16px 0 6px;font-size:14px}
+input,select,button{font:inherit;width:100%;min-height:48px;padding:11px 14px;border-radius:11px;border:1px solid #8d7b55}
+input,select{background:#102d4a;color:white;outline-offset:2px}input:focus,select:focus{outline:2px solid #d4aa54}
+button{background:linear-gradient(135deg,#ffe29b,#cf982d);color:#07192f;font-weight:700;cursor:pointer;border:0;margin-top:17px}
+button:disabled{opacity:.5;cursor:not-allowed}button.secondary{background:#183b5b;color:#f3da9e;border:1px solid #b99046}
+#msg{color:#ffdda2;min-height:26px;text-align:center;font-size:14px;line-height:1.7}
+#results article{background:#0d2946;border:1px solid #3f6178;padding:14px 16px;border-radius:12px;margin:14px 0;overflow-wrap:anywhere}
+#results article p{line-height:1.7;margin:5px 0;font-size:14px}#results article b{color:#eec673}
+footer{padding:18px 10px;text-align:center;color:#d5b570;font-size:11px;line-height:1.7;width:100%;z-index:1}
+dialog{background:#0c213a;color:#fff;border:1px solid var(--gold);border-radius:17px;max-width:90%;width:400px;padding:25px;box-shadow:0 0 70px #000}dialog::backdrop{background:#000a}
+</style>
+</head>
+<body>
+<header><span class="stamp">CAPITAL UNIVERSITY • CARD DISTRIBUTION</span></header>
+<main>
+<section id="login"><h1>منظومة استعلام وتسليم الكروت</h1><p class="lead">الدخول متاح للمستخدمين المصرح لهم فقط</p><form id="lf"><label for="user">اسم المستخدم</label><input id="user" autocomplete="username" required><label for="pass">كلمة المرور</label><input id="pass" type="password" autocomplete="current-password" required><button type="submit">تسجيل الدخول</button></form></section>
+<section id="search" hidden><h1>البحث والاستعلام</h1><p class="lead">اختر وسيلة البحث ثم أدخل الرقم</p><form id="sf"><label for="type">نوع البحث</label><select id="type"><option value="national">الرقم القومي (14 رقمًا)</option><option value="serial">رقم الكارت المسلسل (1–4 أرقام)</option><option value="student">رقم العضوية (9 أرقام)</option></select><label for="value">رقم البحث</label><input id="value" inputmode="numeric" autocomplete="off" required><button type="submit">بحث عن كارت</button></form><div id="results"></div><button id="logout" class="secondary">تسجيل الخروج</button></section>
+<p id="msg" role="status" aria-live="polite"></p>
+</main>
+<footer>DESIGNED &amp; DEVELOPED BY <strong>A.Yehia</strong><div>© 2026 A.Yehia. All Rights Reserved.</div></footer>
+<dialog id="confirm"><p>هل تؤكد تسليم هذا الكارت؟ لا يمكن تكرار عملية التسليم.</p><button id="yes">نعم، تأكيد التسليم</button><button id="no" class="secondary">إلغاء</button></dialog>
+<script type="module" src="/app.js"></script>
+</body></html>
