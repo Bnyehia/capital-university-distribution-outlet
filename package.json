@@ -1,0 +1,14 @@
+{
+  "name": "distribution-outlet",
+  "version": "1.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "import": "node scripts/import.js",
+    "user": "node scripts/user.js"
+  },
+  "dependencies": {
+    "pg": "^8.13.1",
+    "xlsx": "^0.18.5"
+  }
+}
